@@ -1,0 +1,169 @@
+:root{
+  --bg:#0b0f14;
+  --card:#111821;
+  --muted:#94a3b8;
+  --text:#e5eef7;
+  --brand:#22d3ee;
+  --brand-2:#60a5fa;
+  --danger:#ef4444;
+  --ok:#22c55e;
+  --border:#1e293b;
+}
+
+*{ box-sizing:border-box }
+html,body{
+  margin:0; padding:0;
+  background:var(--bg); color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif
+}
+
+/* ===== Header a ancho completo ===== */
+.admin-header{
+  width:100%;
+  padding:24px 16px 12px;
+  margin:0; /* sin max-width */
+}
+.admin-header h1{ margin:0 0 12px; font-size:28px; font-weight:800 }
+
+/* Tabs */
+.tabs{ display:flex; gap:10px; }
+.tab{
+  background:#0f172a; border:1px solid var(--border);
+  color:var(--text); padding:10px 14px; border-radius:10px; cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease, filter .2s ease, border-color .2s ease;
+}
+.tab.active{
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  color:#0b1220; border-color:transparent
+}
+.tab:hover{
+  transform:translateY(-1px);
+  box-shadow:0 6px 16px rgba(0,0,0,.25);
+  border-color:#334155;
+}
+
+/* ===== Panels a ancho completo ===== */
+.panel{
+  display:none;
+  width:100%;
+  margin:16px 0 24px;
+  padding:0 12px;  /* margen lateral mínimo */
+}
+.panel.active{ display:block }
+.panel>h2{ margin:8px 0 6px; font-size:22px }
+.panel>p{ margin:0 0 18px; color:var(--muted) }
+
+/* ===== Tabla (usuarios) ===== */
+.table{
+  width:100%;
+  border-collapse:collapse; background:var(--card);
+  border:1px solid var(--border); border-radius:12px; overflow:hidden
+}
+.table th,.table td{ border-bottom:1px solid var(--border); padding:12px; text-align:left; font-size:14px }
+.table thead th{ background:#0f172a; color:#cbd5e1; font-weight:700 }
+.table tr:last-child td{ border-bottom:none }
+
+/* ===== Cards (juegos) a ancho completo ===== */
+.cards-grid{
+  display:grid; gap:20px;
+  grid-template-columns: 1fr; /* UNA columna = ocupa todo el ancho */
+}
+
+.card{
+  width:100%;
+  background:var(--card); border:1px solid var(--border); border-radius:16px;
+  padding:20px 24px;
+  display:flex; gap:20px; align-items:flex-start;
+}
+
+/* Portada más grande para que no se vea apretado */
+.card__cover{
+  width:180px; height:180px; border-radius:12px; background:#0f172a; border:1px solid var(--border);
+  background-size:cover; background-position:center; flex:0 0 180px;
+}
+
+.card__body{ flex:1; min-width:0 } /* permite que el texto use todo el ancho restante */
+
+.card__head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px }
+.card__title{
+  font-size:20px; font-weight:800; margin:0;
+  /* NO truncar título */
+  white-space:normal; overflow:visible; text-overflow:clip; line-height:1.25;
+}
+.card__meta{
+  /* una sola columna para que las etiquetas y valores respiren */
+  display:grid; grid-template-columns:1fr; gap:10px 0; margin-bottom:12px;
+  font-size:15px; line-height:1.45;
+}
+.meta{ color:var(--muted); white-space:normal; word-break:break-word }
+.meta b{ color:var(--text); font-weight:700 }
+
+/* ===== Acciones ===== */
+.actions{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px }
+.btn{
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  border:none; color:#06121e; font-weight:700; padding:12px 14px; border-radius:12px; cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease, filter .2s ease;
+}
+.btn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(0,0,0,.28);
+  filter:brightness(1.05);
+}
+.btn--ok{
+  background:linear-gradient(90deg,#22c55e,#10b981); color:#04130b
+}
+.btn--ok:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(16,185,129,.35);
+  filter:brightness(1.06);
+}
+.btn--danger{
+  background:#0f172a; color:#fee2e2; border:1px solid #7f1d1d
+}
+.btn--danger:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(127,29,29,.35);
+  filter:brightness(1.05);
+}
+.btn--ghost{
+  background:transparent; border:1px solid var(--border); color:var(--text)
+}
+.btn--ghost:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(51,65,85,.35);
+  filter:brightness(1.06);
+}
+
+/* ===== Detalles plegables con más aire ===== */
+.details{
+  margin-top:12px; border-top:1px dashed var(--border);
+  padding-top:14px; display:none
+}
+.details.show{ display:block }
+.details-grid{
+  display:grid; grid-template-columns:1fr; /* 1 columna para textos largos */
+  gap:12px 16px; font-size:15px; line-height:1.5;
+}
+.details .meta{ white-space:normal; word-break:break-word }
+
+/* ===== Modal un poco más amplio ===== */
+.modal{ display:none; position:fixed; inset:0; z-index:50 }
+.modal.show{ display:block }
+.modal__backdrop{ position:absolute; inset:0; background:rgba(0,0,0,.6) }
+.modal__content{
+  position:absolute; inset:6% 8%;
+  background:var(--card); border:1px solid var(--border); border-radius:16px;
+  padding:20px; overflow:auto
+}
+.modal__head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px }
+.deliverables-list{ list-style:none; padding:0; margin:0 }
+.deliverables-list li{ padding:10px 0; border-bottom:1px dashed var(--border) }
+.deliverables-list li:last-child{ border-bottom:none }
+.deliverables-list a{ color:var(--brand); text-decoration:none; font-weight:600 }
+.deliverables-list a:hover{ text-decoration:underline }
+
+/* ===== Accesibilidad ===== */
+button:focus-visible,.tab:focus-visible,.btn:focus-visible{
+  outline:2px solid var(--brand-2); outline-offset:2px;
+}

@@ -1,0 +1,291 @@
+/* ===================== GENERAL ===================== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121212;
+    color: #E0E0E0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* -------------------- HEADER -------------------- */
+.header {
+    width: 100%;
+    height: 15%;
+    background-color: #111;
+    display: flex;
+    flex-direction: row;
+    position: fixed;
+    top: 0;
+    margin-bottom: 5vh;
+    box-shadow: 20px 0 15px #222;
+    gap: 15px;
+    z-index: 10;
+}
+
+.header__section {
+    flex-grow: 1;
+    display: flex;
+   
+}
+
+.section__div {
+    flex: 1 1 0;
+    max-height: 100%;
+    display: flex;
+    justify-content: center;
+    font-size: 20px;
+    align-items: center;
+    
+    
+}
+
+.section__div a {
+    text-decoration: none;
+    color: #eee;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 1vw;
+}
+
+.header__title {
+    color: #eee;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 700;
+}
+
+.profilePhoto__img{
+    max-width: 20%;
+    max-height: 20%;
+    border-radius: 100%;
+    
+}
+
+
+.section__div img{
+
+      max-width: 25px;
+    max-height: 25px;
+}
+
+.section__div img:hover {
+    transform: scale(1.09);
+}
+
+
+
+.title__input{
+
+    margin-top: 10vh;
+}
+
+/* ===================== FORM CONTAINER ===================== */
+.game__uploading {
+    width: 90%;
+    max-width: 1600px;
+    margin: 90px auto 40px auto; /* dejar espacio para el header */
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+/* ===================== SECTIONS ===================== */
+section {
+    width: 100%;
+    background-color: #1E1E1E;
+    border-radius: 15px;
+    border: 1px solid #222;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.6);
+}
+
+section h3 {
+    font-size: 2rem;
+    color: #00ffcc;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+/* ===================== INPUTS / TEXTAREAS / SELECTS ===================== */
+input[type="text"],
+
+textarea {
+    font-size: 1.2rem;
+    padding: 16px 14px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    background-color: #2c2c2c;
+    color: #eee;
+    width: 100%;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+
+
+input[type="date"],
+select{
+
+     font-size: 1.2rem;
+    padding: 16px 14px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    background-color: #2c2c2c;
+    color: #eee;
+    width: 30%;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+
+
+}
+
+input[type="number"]{
+
+     font-size: 1.2rem;
+    padding: 16px 14px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    background-color: #2c2c2c;
+    color: #eee;
+    width: 15%;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid #00ffcc;
+    outline-offset: 2px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Labels */
+label {
+    display: flex;
+    flex-direction: column;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: #ddd;
+    gap: 6px;
+}
+
+/* ===================== FILE INPUT ===================== */
+input[type="file"] {
+    background-color: #222;
+    border: 1px solid #555;
+    padding: 12px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #eee;
+    font-size: 1.05rem;
+    width: 40%;
+}
+
+input[type="file"]:hover {
+    background-color: #333;
+    border-color: #00ffcc;
+}
+
+/* ===================== BUTTONS ===================== */
+.upload__button
+ {
+    font-size: 1.4rem;
+    cursor: pointer;
+    border: none;
+    border-radius: 15px;
+    padding: 16px 35px;
+    transition: all 0.3s ease;
+    display: block;
+    margin: auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    
+    font-weight: 600;
+}
+
+.upload__button {
+    width: 40%;
+    height: 70px;
+    background-color: #00ffcc;
+    color: #121212;
+    align-self: center;
+}
+
+.upload__button:hover {
+    background-color: #035f4c;
+}
+
+/* ===================== SECTIONS GRID ===================== */
+.high__section,
+.low__section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-between;
+}
+
+.high__section--left {
+    flex: 1 1 70%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.game__features,
+.contract__section,
+.deliverables__section {
+    flex: 1 1 100%;
+}
+
+/* ===================== DELIVERABLES SECTION ===================== */
+.deliverables__section {
+    background-color: #111;
+    border-radius: 15px;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.deliverables__section h3 {
+    font-size: 1.9rem;
+}
+
+.deliverables__section small {
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media screen and (max-width: 1200px) {
+    .high__section--left {
+        flex: 1 1 100%;
+    }
+
+    .upload__button,
+    .save__button {
+        width: 70%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+    }
+}

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subir Juego - PixelLicense</title>
+    <link rel="stylesheet" href="../CSS/upload.css">
+</head>
+<body>
+
+ 
+
+    <div class="header">
+
+        <div class="header__section">
+            
+            <div class="section__div">
+
+                <h2 class="header__title">PixelLicense</h2>
+            </div>
+        </div>
+
+
+        <div class="header__section">
+
+            <div class="section__div">
+                <a href="index.html"><img src="../Imagenes/home__img.png" alt="" srcset=""></a>
+            </div>
+
+           <div class="section__div">
+                <a href="upload.html"><img src="../Imagenes/upload__img.png" alt="" srcset=""></a>
+            </div>
+
+
+
+        </div>
+
+
+        <div class="header__section">
+           
+         
+          </div>
+
+        </div>
+    </div>
+
+
+    <div class="game__uploading">
+        <form class="upload__all_form" method="POST" enctype="multipart/form-data">
+
+            <!-- High Section -->
+            <div class="high__section">
+                <div class="high__section--left">
+                    <input type="text" class="title__input" name="game_title" placeholder="Title..." required>
+                    <textarea class="shortDescription" name="short_description" placeholder="Short description (max 150 characters)..." maxlength="150"></textarea>
+                    <textarea name="description" class="description__input" placeholder="Large description..."></textarea>
+                    <label class="upload__cover--label">Upload cover
+                    <input type="file" name="game_image" accept="image/*"   class ="upload__cover" required>
+                       </label>
+
+                </div>
+            </div>
+
+            <!-- Low Section -->
+            <div class="low__section">
+                <div class="game__features">
+                    <label>Genre
+                        <input type="text" class="text__input" name="genre" placeholder="Adventure, horror, fantasy...">
+                    </label>
+                    <label>Monthly profits (USD)
+                        <input type="number" class="number__input" name="monthly_profits">
+                    </label>
+                    <label>State
+                        <select name="state">
+                                <option value="" selected disabled>Select an option</option>
+                            <option value="finished">Finished</option>
+                            <option value="almost">Almost Finished</option>
+                            <option value="dev">In Development</option>
+                        </select>
+                    </label>
+                    <label>Platforms
+                        <input type="text" class="text__input" name="platforms" placeholder="Steam, Epic Games, Poki, App Store...">
+                    </label>
+                    <label>Game Engine
+                        <input type="text" class="text__input" name="game_engine" placeholder="Godot Engine, Unity, Unreal Engine...">
+                    </label>
+                    <label>File Size (MB)
+                        <input type="number" class="number__input" name="file_size">
+                    </label>
+                    <label>Min Resolution (px)
+                        <input type="number" class="number__input" name="min_resolution">
+                    </label>
+                    <label>Available Languages
+                        <input type="text" class="text__input" name="languages" placeholder="English, Spanish, French...">
+                    </label>
+                    <label>Players Number
+                        <input type="text" class="text__input" name="players_number" placeholder="Single player, multiplayer...">
+                    </label>
+                    <label>Age Rating
+                        <input type="text" class="text__input" name="age_rating" placeholder="E, E10+, T, M...">
+                    </label>
+                    <label>Release Date
+                        <input type="date" class="date__input" name="release_date">
+                    </label>
+                    <label>Development Time (Months)
+                        <input type="number" class="number__input" name="development_time">
+                    </label>
+                    <label>Developer Notes (Optional)
+                        <textarea class="developerNotes" name="developer_notes" maxlength="150"></textarea>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Contract Section -->
+            <div class="contract__section">
+
+                <h2>Contract Section</h2>
+                <h3>Select the terms to redact your contract(read carefully)</h3>
+                <label>Price (USD)
+                    <input type="number" class="number__input" name="price">
+                </label>
+                    
+                
+              <label>Type of Agreement
+               <select name="agreement_type" required>
+                    <option value="" selected disabled>Select an option</option>
+                <option value="Full Rights Transfer">Full Rights Transfer</option>
+                 <option value="Usage License">Usage License</option>
+                </select>
+                </label>
+
+
+                
+                <label>Contract Duration
+                    <select name="contract_duration">
+                            <option value="" selected disabled>Select an option</option>
+                        <option value="Perpetual-license">Perpetual-license</option>
+                        <option value="Subscription-license">Subscription license</option>
+                    </select>
+                </label>
+                <label>Exclusivity
+                    <select name="exclusivity">
+                            <option value="" selected disabled>Select an option</option>
+                        <option value="Exclusive">Exclusive</option>
+                        <option value="Non-Exclusive">Non-Exclusive</option>
+                    </select>
+                </label>
+                <label>Territory / Region
+                    <input type="text" class="text__input" name="territory" placeholder="Worldwide, Europe, North America...">
+                </label>
+                
+                <label>Modification Rights
+                    <select name="modification_rights">
+                            <option value="" selected disabled>Select an option</option>
+                        <option value="Allowed">Allowed</option>
+                        <option value="Not Allowed">Not Allowed</option>
+                    </select>
+                </label>
+               <label>Distribution Rights
+                    <select name="distribution_rights" required>
+                            <option value="" selected disabled>Select an option</option>
+                      <option value="Allowed" selected>Allowed</option>
+                    </select>
+                  </label>
+
+                  <label>Commercial Rights
+                    <select name="commercial_rights" required>
+                            <option value="" selected disabled>Select an option</option>
+                      <option value="Allowed" selected>Allowed</option>
+                    </select>
+                  </label>
+
+
+                <label>Post-Sale Support
+                <select name="support">
+                        <option value="" selected disabled>Select an option</option>
+                  <option value="Included">Included</option>
+                  <option value="Not Included">Not Included</option>
+                </select>
+              </label>
+
+              <label>Third-Party Assets Declaration
+                 <select name="third_party_assets" required>
+                        <option value="" selected disabled>Select an option</option>
+                   <option value="No third-party assets">No third-party assets</option>
+                   <option value="Contains third-party assets with licenses">Contains third-party assets with licenses</option>
+                 </select>
+               </label>
+
+
+                <label>Royalty/ Revenue Share (Optional)
+                    <input type="number" class="number__input" name="royalty">
+                </label>
+                <label>Extra conditions (Optional)
+                    <textarea class="extraConditions" name="extra_conditions" maxlength="150"></textarea>
+                </label>
+
+                <label>Deliverables
+                    <textarea class="text__input" name="deliverables" placeholder="Source code, assets, documentation, build files..."></textarea>
+                </label>
+
+                
+            </div>
+
+
+
+
+
+
+
+
+
+        <!-- 🔹 Deliverables Upload Section -->
+<div class="deliverables__section">
+  <h3>Deliverables Upload</h3>
+  <p>Upload all the necessary files for your game delivery:</p>
+
+  <label>Executable Build
+    <input type="file" name="executable_build" accept=".exe,.apk,.zip,.html,.rar" required>
+    <small>(Example: .exe, .apk, .zip, or HTML5 build)</small>
+  </label>
+
+  <label>Source Code
+    <input type="file" name="source_code" accept=".zip,.rar,.7z" required>
+    <small>(Upload a compressed folder with your full project files)</small>
+  </label>
+
+  <label>Game Assets
+    <input type="file" name="game_assets" accept=".zip,.rar,.7z">
+    <small>(Optional: models, textures, UI, sound files, etc.)</small>
+  </label>
+
+  <label>Technical Documentation
+    <input type="file" name="tech_docs" accept=".pdf,.docx,.txt">
+    <small>(Build instructions, dependencies, or notes)</small>
+  </label>
+
+  <label>Marketing Materials
+    <input type="file" name="marketing_materials" accept=".zip,.jpg,.png,.mp4">
+    <small>(Screenshots, logos, trailers, or promotional assets)</small>
+  </label>
+
+  <label>License Agreement (PDF)
+    <input type="file" name="license_agreement" accept=".pdf">
+    <small>(The formal license or transfer contract)</small>
+  </label>
+
+  <label>Proof of Ownership
+    <input type="file" name="ownership_proof" accept=".pdf,.jpg,.png">
+    <small>(Author declaration, screenshots, or legal proof)</small>
+  </label>
+
+  <label>Third-Party Asset Licenses
+    <input type="file" name="third_party_licenses" accept=".pdf,.jpg,.png">
+    <small>(If you used assets with external licenses)</small>
+  </label>
+
+  <label>Integration Documentation
+    <input type="file" name="integration_docs" accept=".pdf,.docx,.txt">
+    <small>(Optional: for platforms that will embed or host your game)</small>
+  </label>
+
+  <label>Additional Files (Optional)
+    <input type="file" name="extra_files" multiple>
+    <small>(Any extra materials not listed above)</small>
+  </label>
+</div>
+
+
+<button type="submit" class="upload__button">Upload All</button>
+
+
+        </form>
+    </div>
+
+    <script type="module" src="../JS/code.js"></script>
+</body>
+</html>

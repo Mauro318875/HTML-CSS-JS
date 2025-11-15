@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panel de Administración - PixelLicense</title>
+  <link rel="stylesheet" href="../CSS/adminStyle.css" />
+</head>
+<body>
+  <header class="admin-header">
+    <h1>Panel de Administración — PixelLicense</h1>
+
+    <!-- Tabs -->
+    <div class="tabs" role="tablist" aria-label="Cambiar panel">
+      <button id="tabUsers" class="tab active" role="tab" aria-selected="true" aria-controls="usersPanel">👤 Usuarios</button>
+      <button id="tabGames" class="tab" role="tab" aria-selected="false" aria-controls="gamesPanel">🎮 Juegos</button>
+    </div>
+  </header>
+
+  <!-- PANEL: USUARIOS (visible por defecto) -->
+  <section id="usersPanel" class="panel active" role="tabpanel" aria-labelledby="tabUsers">
+    <h2>Usuarios pendientes</h2>
+    <p>Aquí puedes aprobar o rechazar los registros pendientes.</p>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Contraseña</th>
+          <th>Documento</th>
+          <th>Foto</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="usersBody">
+        <tr><td colspan="6">Cargando usuarios...</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PANEL: JUEGOS (oculto al inicio) -->
+  <section id="gamesPanel" class="panel" role="tabpanel" aria-labelledby="tabGames">
+    <h2>Juegos pendientes</h2>
+    <p>Aprueba o rechaza los juegos enviados por los desarrolladores.</p>
+
+    <div id="gamesGrid" class="cards-grid">
+      <p class="loading">Cargando juegos…</p>
+    </div>
+  </section>
+
+  <!-- MODAL: Deliverables -->
+  <div id="deliverablesModal" class="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__content">
+      <div class="modal__head">
+        <h3>Deliverables</h3>
+        <button id="closeModal" class="btn btn--ghost" data-close-modal>✕</button>
+      </div>
+      <ul id="deliverablesList" class="deliverables-list"></ul>
+      <div class="modal__foot">
+        <button class="btn" data-close-modal>Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS: usa defer como pediste -->
+  <script defer src="../JS/admin.js"></script>
+</body>
+</html>

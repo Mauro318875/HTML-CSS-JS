@@ -1,0 +1,148 @@
+/* ============ Variables y Reset ============ */
+:root{
+  --bg:#121212;
+  --surface:#0f1319;
+  --card:#121822;
+  --text:#e6eef9;
+  --muted:#9fb0c7;
+  --brand:#22d3ee;
+  --brand-2:#60a5fa;
+  --border:#1f2b3a;
+  --header-h: 15vh; /* header fijo original */
+}
+
+*{ box-sizing:border-box }
+html,body{ margin:0; padding:0; background:var(--bg); color:var(--text); font-family:system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif }
+
+/* ============ Header (no se modifica estructura) ============ */
+.header{
+  width:100%;
+  height:15%;
+  background-color:#111;
+  display:flex; flex-direction:row;
+  position:fixed; top:0; gap:15px; z-index:10;
+  box-shadow: 0 2px 18px rgba(0,0,0,.45);
+}
+.header__section{ flex:1; display:flex }
+.section__div{ flex:1 1 0; max-height:100%; display:flex; justify-content:center; align-items:center; font-size:20px }
+.section__div img{ max-width:25px; max-height:25px; transition:transform .15s ease, filter .2s ease }
+.section__div img:hover{ transform:translateY(-1px) scale(1.06); filter:brightness(1.1) }
+.header__title{ color:#eee; font-weight:800; letter-spacing:.2px }
+
+/* ============ Página ============ */
+.page{
+  /* deja espacio para el header fijo */
+  padding-top: calc(var(--header-h) + 24px);
+  padding-left: min(24px, 4vw);
+  padding-right: min(24px, 4vw);
+  padding-bottom: 48px;
+}
+
+/* ============ Catálogo ============ */
+.catalog{
+  display:grid;
+  grid-template-columns: 1fr; /* 1 columna: cada card usa todo el ancho */
+  gap: 18px;
+}
+
+/* Tarjeta de juego: diseño pro y responsive */
+.game-card{
+  display:grid;
+  grid-template-columns: 1fr;            /* móvil: media arriba */
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  width:100%;
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.game-card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+  border-color:#2b3b52;
+}
+
+.game-card__media{
+  width:100%;
+  height: 220px;
+  background:#0f172a;
+  background-size: cover;
+  background-position: center;
+}
+
+.game-card__body{
+  padding:18px 18px 20px;
+}
+
+.game-card__head{
+  display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px;
+}
+.game-card__title{
+  margin:0; font-size: clamp(18px, 2.2vw, 24px); font-weight:900; line-height:1.2; letter-spacing:.2px
+}
+.game-card__meta{
+  display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+}
+.badge{
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  color:#04121e;
+  padding:6px 10px; border-radius:999px; font-weight:800; font-size:12px;
+}
+.price{
+  color:#c7d2fe; font-weight:800; font-size:14px;
+}
+
+/* Descripción: aire para textos largos */
+.game-card__desc{
+  margin:10px 0 14px;
+  color:var(--text);
+  opacity:.95;
+  line-height:1.6;
+  white-space:normal;          /* nunca truncar */
+  word-break:break-word;       /* romper palabras largas */
+}
+
+/* Acciones y botones con hover */
+.game-card__actions{ display:flex; gap:10px; flex-wrap:wrap }
+
+.btn{
+  background: linear-gradient(90deg,var(--brand),var(--brand-2));
+  color:#07131e; border:none;
+  padding:11px 14px; border-radius:12px; font-weight:800; cursor:pointer;
+  transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+}
+.btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.28);
+  filter: brightness(1.05);
+}
+
+.btn--ghost{
+  background:transparent; color:var(--text);
+  border:1px solid var(--border);
+}
+.btn--ghost:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(51,65,85,.35);
+  filter:brightness(1.06);
+}
+
+/* ============ Panel “settings” (sin cambios funcionales) ============ */
+.settings{ position:fixed; top:0; right:-300px; width:300px; height:100%; background:#111; color:#fff; box-shadow:-5px 0 10px rgba(0,0,0,.5); transition:right .3s ease; z-index:1000 }
+.settings.activo{ right:0 }
+
+/* ============ Responsive ============ */
+@media (min-width: 720px){
+  .game-card{
+    grid-template-columns: 260px 1fr; /* desktop: media izquierda, texto derecha */
+  }
+  .game-card__media{ height: 100% }
+}
+
+@media (min-width: 1280px){
+  .game-card__body{ padding:22px 24px 24px }
+}
+
+/* (Si usas otras vistas antiguas, puedes eliminarlas:
+   .row, .index__div, .big__div, .small__div, etc. ya no se usan) */

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelLicense</title>
+  <link rel="stylesheet" href="../CSS/style2.css" />
+</head>
+<body>
+  <header>
+    <h1>PixelLicense</h1>
+    <div class="buttons">
+      <button id="btnLogin">Iniciar sesión</button>
+      <button id="btnRegister">Registrarse</button>
+    </div>
+  </header>
+
+  <section class="description">
+    <h2>Compra y vende licencias de videojuegos fácilmente</h2>
+    <p>PixelLicense conecta desarrolladores y compradores en un solo lugar.</p>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <h3>Seguridad</h3>
+      <p>Tus licencias están protegidas con contratos legales  y procesos de verificación rigurosos.</p>
+    </div>
+    <div class="feature">
+      <h3>Rapidez</h3>
+      <p>Compra y venta y procesos rápidos con atención al cliente casi inmediata.</p>
+    </div>
+    <div class="feature">
+      <h3>Confianza</h3>
+      <p>Transacciones verificadas y usuarios aprobados manualmente.</p>
+    </div>
+  </section>
+
+
+
+  <section class="extra-content">
+  <h2 class="extra-content_h2">Más sobre PixelLicense</h2>
+  <p>
+    PixelLicense te permite vender y comprar licencias de videojuegos de manera segura,
+    rápida y confiable. Con nuestra plataforma, los desarrolladores pueden llegar a más
+    compradores y los usuarios encontrar licencias verificadas fácilmente. Ofrecemos distintas
+    formas de contrato, desde licencias temporales, hasta derechos totales  de un videojuego.
+
+  </p>
+  <p>
+    Unete a nuestra plataforma y disfruta de nuestras ventajas, así como la velocidad, seguridad, 
+    y la cantidad de desarrolladores y compradores interesados en hacer tratos.
+  </p>
+</section>
+
+
+  <!-- MODAL DE LOGIN -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <span class="close" data-close="loginModal">&times;</span>
+      <h2>Iniciar sesión</h2>
+      <form id="loginForm">
+        <label>Email</label>
+        <input type="email" id="loginEmail" required>
+        <label>Contraseña</label>
+        <input type="password" id="loginPassword" required>
+        <button type="submit">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE REGISTRO -->
+  <div class="modal" id="registerModal">
+    <div class="modal-content">
+      <span class="close" data-close="registerModal">&times;</span>
+      <h2>Registro</h2>
+      <form id="registerForm">
+        <label>Nombre completo</label>
+        <input type="text" id="registerName" required>
+        <label>Apellido</label>
+        <input type="text" id="registerLastName" required>
+        <label>Año</label>
+        <input type="number" id="registerYear" required>
+        <label>Género</label>
+        <select id="registerGender" required>
+          <option value="">Selecciona</option>
+          <option value="masculino">Masculino</option>
+          <option value="femenino">Femenino</option>
+          <option value="otro">Otro</option>
+        </select>
+        <label>Email</label>
+        <input type="email" id="registerEmail" required>
+        <label>Contraseña</label>
+        <input type="password" id="registerPassword" required>
+        <label>Tipo de ID</label>
+        <select id="registerIDType" required>
+          <option value="">Selecciona</option>
+          <option value="INE">INE</option>
+          <option value="Pasaporte">Pasaporte</option>
+        </select>
+        <label>Número de ID</label>
+        <input type="text" id="registerIDNumber" required>
+        <label>Foto del ID</label>
+        <input type="file" id="registerIDPhoto" accept="image/*" required>
+        <button type="submit">Registrarse</button>
+         <div id="registerLoading" class="loading-spinner" style="display: none;"></div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 PixelLicense. Todos los derechos reservados.</p>
+    <p>Contactos: +52 229 108 9774     pixelcns@outlook.com.</p>
+  </footer>
+
+
+
+ 
+
+
+  <script src="../JS/app.js" type="module"></script>
+</body>
+</html>
